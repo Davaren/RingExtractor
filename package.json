@@ -1,0 +1,43 @@
+{
+  "name": "ring-extractor",
+  "version": "1.0.0",
+  "description": "Extract Ring video history and recordings to local disk",
+  "type": "module",
+  "bin": {
+    "ring-extractor": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && npm run build:web",
+    "build:web": "npm run build --prefix web",
+    "extract": "tsx src/index.ts",
+    "detect": "tsx src/index.ts detect",
+    "ui": "npm run build:web && tsx src/server.ts",
+    "dev:server": "tsx src/server.ts",
+    "dev:web": "npm run dev --prefix web",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test src/history.test.ts src/extract.test.ts src/media-delete.test.ts src/detect.test.ts src/ring-delete.test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ring",
+    "video",
+    "extractor"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "commander": "^12.1.0",
+    "dotenv": "^18.0.10",
+    "onnxruntime-node": "^1.21.0",
+    "ring-client-api": "^14.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
